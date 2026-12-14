@@ -592,7 +592,8 @@ app.post('/api/chat', async (req,res)=>{
   try {
     const payload = {
       model: 'gpt-4o-mini', temperature: 0.4, top_p: 1, max_tokens: 300,
-      messages: [{ role:'system', content: buildSystem(styleKey) }, ...safeMessages].slice(-20)
+      // System-Prompt immer behalten, nur den Chatverlauf auf die letzten 19 Nachrichten kürzen
+      messages: [{ role:'system', content: buildSystem(styleKey) }, ...safeMessages.slice(-19)]
     }
     const r = await fetch('https://api.openai.com/v1/chat/completions', {
       method:'POST', headers:{'Content-Type':'application/json','Authorization':`Bearer ${key}`},
